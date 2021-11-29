@@ -2,6 +2,7 @@
 *.prefs
 java_template/.classpath
 java_template/.project
+java_template/bin
 .vscode/tags
 bash_template/deploy/build
 *.class
@@ -9,3 +10,4 @@ __pycache__
 bash_template/deploy/build/function.zip
 .s3cache
 SAAF.code-workspace
+/.metadata/

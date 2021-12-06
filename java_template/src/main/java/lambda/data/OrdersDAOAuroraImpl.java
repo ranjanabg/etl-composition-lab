@@ -10,17 +10,17 @@ import static lambda.data.OrderDTO.DATE_FORMAT;
  * @author Ranjana Bongale Ganesh
  */
 public class OrdersDAOAuroraImpl implements OrdersDAO {
-	
-	public static final String MYSQL_INSTANCE_IP = "localhost";
-	public static final String MYSQL_USERNAME = "root";
-	public static final String MYSQL_PASSWORD = "";
+
+	public static final String MYSQL_INSTANCE_IP = "tcss562-project.cluster-cblp7mbc0hei.us-east-2.rds.amazonaws.com";
+	public static final String MYSQL_USERNAME = "admin";
+	public static final String MYSQL_PASSWORD = "Pranik2020";
 	public static final String MYSQL_DB_NAME = "tcss562";
 	public static final String MYSQL_TABLE_NAME = "ORDERS";
 	public static final String MYSQL_CONNECTOR = "jdbc:mysql://" + MYSQL_INSTANCE_IP
-									+ ":3306/" + MYSQL_DB_NAME 
+									+ ":3306/" + MYSQL_DB_NAME
 									+ "?user=" + MYSQL_USERNAME
 									+ "&password=" + MYSQL_PASSWORD;
-	
+
 	public OrdersDAOAuroraImpl() {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -28,7 +28,7 @@ public class OrdersDAOAuroraImpl implements OrdersDAO {
 			ex.printStackTrace();
 		}
 	}
-	
+
 	/**
 	 * Creates an order record in the Aurora database table based on the given order information
 	 * @return
@@ -58,7 +58,7 @@ public class OrdersDAOAuroraImpl implements OrdersDAO {
 	    		orderDto.getOrderProcessingTime(),
 	    		orderDto.getGrossMargin()));
 	}
-	
+
 	/**
 	 * Executes the given SQL statement
 	 * @param sql
@@ -69,12 +69,12 @@ public class OrdersDAOAuroraImpl implements OrdersDAO {
         		.getConnection(MYSQL_CONNECTOR)) {
     		final Statement sqlStatement = connection.createStatement();
     		sqlStatement.executeUpdate(sql);
-    		
+
     		return true;
         } catch (final SQLException ex) {
         	ex.printStackTrace();
             return false;
-        }		
+        }
 	}
 
 }

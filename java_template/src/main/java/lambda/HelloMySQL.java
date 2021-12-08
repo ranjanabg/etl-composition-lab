@@ -65,10 +65,13 @@ public class HelloMySQL implements RequestHandler<Request, HashMap<String, Objec
             //Class.forName(driver);
             Connection con = DriverManager.getConnection(url,username,password);
             
+
+            
             PreparedStatement ps = con.prepareStatement("insert into mytable values('" + request.getName() + "','b','c');");
             ps.execute();
             ps = con.prepareStatement("select * from mytable;");
             ResultSet rs = ps.executeQuery();
+            
             LinkedList<String> ll = new LinkedList<String>();
             while (rs.next())
             {
@@ -77,6 +80,13 @@ public class HelloMySQL implements RequestHandler<Request, HashMap<String, Objec
                 logger.log("col2=" + rs.getString("col2"));
                 logger.log("col3=" + rs.getString("col3"));
             }
+            
+            PreparedStatement ps2 = con.prepareStatement("SELECT version() as mysqlversion;");
+            ResultSet rs2 = ps2.executeQuery();
+            while (rs2.next()) {
+                r.setVer(rs2.getString("mysqlversion"));
+            }
+
             rs.close();
             con.close();
             r.setNames(ll);
@@ -85,6 +95,7 @@ public class HelloMySQL implements RequestHandler<Request, HashMap<String, Objec
         {
             logger.log("Got an exception working with MySQL! ");
             logger.log(e.getMessage());
+     
         }
 
         //Print log information to the Lambda log as needed
@@ -95,7 +106,7 @@ public class HelloMySQL implements RequestHandler<Request, HashMap<String, Objec
         //****************END FUNCTION IMPLEMENTATION***************************
         
         //Collect final information such as total runtime and cpu deltas.
-        inspector.inspectAllDeltas();
+        //inspector.inspectAllDeltas();
         return inspector.finish();
     }
 

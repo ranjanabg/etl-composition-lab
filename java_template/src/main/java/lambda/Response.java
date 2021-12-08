@@ -20,7 +20,17 @@ public class Response extends saaf.Response {
     //
     // ADD getters and setters for custom attributes here.
     //
-
+    
+    private String ver;
+    public String getVer()
+    {
+        return this.ver;
+    }
+    public void setVer(String v)
+    {
+        this.ver = v;
+    }
+    
     // Return value
     private String value;
     public String getValue()

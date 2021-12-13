@@ -12,27 +12,16 @@ import java.util.List;
  *
  * @author wlloyd
  */
-public class Response extends saaf.Response {
-    
+public class Response extends saaf.Response {   
     //
     // User Defined Attributes
     //
     //
     // ADD getters and setters for custom attributes here.
     //
-    
-    private String ver;
-    public String getVer()
-    {
-        return this.ver;
-    }
-    public void setVer(String v)
-    {
-        this.ver = v;
-    }
-    
+   
     // Return value
-    private String value;
+    /*private String value;
     public String getValue()
     {
         return value;
@@ -40,9 +29,18 @@ public class Response extends saaf.Response {
     public void setValue(String value)
     {
         this.value = value;
+    }*/
+    
+     // Return value
+    private String myOutput;
+    public String getMyOutput() {
+        return myOutput;
     }
-
-    public List<String> names;
+    public void setMyOutput(String value) {
+        this.myOutput = value;
+    }
+    
+    /*public List<String> names;
     public List<String> getNames()
     {
         return this.names;
@@ -59,12 +57,11 @@ public class Response extends saaf.Response {
             sb.append(s + "; ");
         }
         return sb.toString();
-    }
+    }*/
     
     @Override
-    public String toString()
-    {
-        return "value=" + this.getValue() + " " + this.getNamesString() + " " + super.toString(); 
+    public String toString(){
+        //return "value=" + this.getValue() + " " + this.getNamesString() + " " + super.toString(); 
+        return "value=" + this.getMyOutput();
     }
-
 }

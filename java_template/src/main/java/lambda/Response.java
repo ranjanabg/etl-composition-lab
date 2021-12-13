@@ -21,7 +21,7 @@ public class Response extends saaf.Response {
     //
    
     // Return value
-    /*private String value;
+    private String value;
     public String getValue()
     {
         return value;
@@ -29,18 +29,9 @@ public class Response extends saaf.Response {
     public void setValue(String value)
     {
         this.value = value;
-    }*/
-    
-     // Return value
-    private String myOutput;
-    public String getMyOutput() {
-        return myOutput;
     }
-    public void setMyOutput(String value) {
-        this.myOutput = value;
-    }
-    
-    /*public List<String> names;
+      
+    public List<String> names;
     public List<String> getNames()
     {
         return this.names;
@@ -57,11 +48,10 @@ public class Response extends saaf.Response {
             sb.append(s + "; ");
         }
         return sb.toString();
-    }*/
+    }
     
     @Override
     public String toString(){
-        //return "value=" + this.getValue() + " " + this.getNamesString() + " " + super.toString(); 
-        return "value=" + this.getMyOutput();
+        return "value=" + this.getValue() + " " + this.getNamesString() + " " + super.toString(); 
     }
 }

@@ -246,6 +246,9 @@ public class ProcessLoadQuery implements RequestHandler<Request, HashMap<String,
         final InputStream fileContentStream = s3Client.getObject(srcBucket, srcKey1)
                 .getObjectContent();
 
+        // 3. Delete any existing data from the database
+        ordersDao.deleteAll();
+        
         try (final BufferedReader bufferedReader = new BufferedReader(
                 new InputStreamReader(fileContentStream))) {
             line = null;
@@ -254,7 +257,7 @@ public class ProcessLoadQuery implements RequestHandler<Request, HashMap<String,
                     // Skip if it is header line
                     continue;
                 }
-                // 3. Load into data store (Aurora database)
+                // 4. Load into data store (Aurora database)
                 ordersDao.createOrder(
                         OrderDTO.build(
                                 line.split(COMMA_DELIMETER)));

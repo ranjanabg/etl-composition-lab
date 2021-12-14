@@ -59,6 +59,14 @@ public class OrdersDAOAuroraImpl implements OrdersDAO {
 	    		orderDto.getGrossMargin()));
 	}
 
+    /**
+     * Deletes all the records in the database table
+     * @return
+     */
+    public boolean deleteAll() {
+            return executeSqlStatement("DELETE FROM " + MYSQL_TABLE_NAME);
+    }
+    
 	/**
 	 * Executes the given SQL statement
 	 * @param sql

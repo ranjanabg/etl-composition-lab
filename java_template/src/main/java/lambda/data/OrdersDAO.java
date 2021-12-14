@@ -5,6 +5,8 @@ package lambda.data;
  */
 public interface OrdersDAO {
 
-	public boolean createOrder(final OrderDTO orderDto);
-	
+    public boolean createOrder(final OrderDTO orderDto);
+
+    public boolean deleteAll();
+
 }

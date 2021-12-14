@@ -244,4 +244,13 @@ long diffDays = diff / (24 * 60 * 60 * 1000);
         return orderProcessingTime;
     }
 
+    public void validate() {
+        if (this.bucketname == null) {
+   		    throw new IllegalStateException("Bucket name is null");
+   	    }
+   	
+   	    if (this.filename == null) {
+   		    throw new IllegalStateException("File name is null");
+   	    }
+    }
 }

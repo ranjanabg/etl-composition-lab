@@ -12,7 +12,7 @@ import java.text.ParseException;
 
 /**
  *
- * @author Wes Lloyd
+ * @author Pragati Patil
  */
 public class Request {
     private String bucketname;

@@ -69,7 +69,6 @@ public class OrdersDAOAuroraImpl implements OrdersDAO {
 	    		orderDto.getGrossMargin()));
 	}
 
-<<<<<<< HEAD
         
         public PreparedStatement createOrderNew ()
         {
@@ -155,20 +154,13 @@ public class OrdersDAOAuroraImpl implements OrdersDAO {
         }
        
          /**
-=======
-    /**
->>>>>>> f70cbeb9851d1f921be749d6b400abc33ecf2469
      * Deletes all the records in the database table
      * @return
      */
     public boolean deleteAll() {
             return executeSqlStatement("DELETE FROM " + MYSQL_TABLE_NAME);
     }
-<<<<<<< HEAD
-  
-=======
     
->>>>>>> f70cbeb9851d1f921be749d6b400abc33ecf2469
 	/**
 	 * Executes the given SQL statement
 	 * @param sql

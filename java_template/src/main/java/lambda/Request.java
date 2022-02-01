@@ -1,3 +1,4 @@
+
 package lambda;
 
 import java.util.Date;
@@ -12,7 +13,8 @@ import java.text.ParseException;
 
 /**
  *
- * @author Wes Lloyd
+ * @author Pragati Patil
+ * 
  */
 public class Request {
     private String bucketname;
@@ -26,12 +28,12 @@ public class Request {
     private  Date orderDate;
     private String orderId;
     private Date shipDate;
-    private int unitSold;
-    private float unitPrice;
-    private float unitCost;
-    private float totalRevenue;
-    private float totalCost;
-    private float totalProfit;
+    private String unitSold;
+    private String unitPrice;
+    private String unitCost;
+    private String totalRevenue;
+    private String totalCost;
+    private String totalProfit;
     private long orderProcessingTime;
     private float grossMargin;
     private String header1;
@@ -115,17 +117,26 @@ public class Request {
     }
    
        public void setOrderPriority(String op){
-        if(op.equals("L"))
-            this.orderPriority = "Low";
-        else if(op.equals("M"))
-            this.orderPriority = "Medium";
-        else if(op.equals("H"))
-            this.orderPriority = "High";
-        else if(op.equals("C"))
-            this.orderPriority = "Critical";
-        else
-            this.orderPriority = op;
-          
+      
+           switch(op)
+           {
+               case "L":
+                   this.orderPriority = "Low";
+                   break;
+               case "M":
+                  this.orderPriority = "Medium";
+                  break;
+              case "H":
+                  this.orderPriority = "High";
+                  break; 
+              case "C" :
+                this.orderPriority = "Critical";
+                break;
+              default:
+                this.orderPriority = op;
+                
+
+           }   
     }
       
    public String getOrderPriority() {
@@ -141,55 +152,57 @@ public class Request {
     }
 
       public void setUnitSold(String unitSold){
-        this.unitSold = Integer.parseInt(unitSold);
+        this.unitSold = (unitSold);
     }
       
-   public int getUnitSold() {
+   public String getUnitSold() {
         return unitSold;
     }
 
        public void setUnitPrice(String unitPrice){
-        this.unitPrice = Float.parseFloat(unitPrice);
+        this.unitPrice = (unitPrice);
     }
       
-   public float getUnitPrice() {
+   public String getUnitPrice() {
         return unitPrice;
     }
 
         public void setUnitCost(String unitCost){
-        this.unitCost = Float.parseFloat(unitCost);
+        this.unitCost = (unitCost);
     }
       
-   public float getUnitCost() {
+   public String getUnitCost() {
         return unitCost;
     }
 
             public void setTotalRevenue(String totalRevenue){
-        this.totalRevenue = Float.parseFloat(totalRevenue);
+        this.totalRevenue = (totalRevenue);
     }
       
-   public float getTotalRevenue() {
+   public String getTotalRevenue() {
         return totalRevenue;
     }
 
      public void setTotalCost(String totalCost){
-        this.totalCost = Float.parseFloat(totalCost);
+        this.totalCost = (totalCost);
     }
       
-   public float getTotalCost() {
+   public String getTotalCost() {
         return totalCost;
     }
 
      public void setTotalProfit(String totalProfit){
-        this.totalProfit = Float.parseFloat(totalProfit);
+        this.totalProfit = (totalProfit);
     }
       
-   public float getTotalProfit() {
+   public String getTotalProfit() {
         return this.totalProfit;
     }
 
       public void setGrossMargin(){
-        this.grossMargin = (this.getTotalProfit()/this.getTotalRevenue());
+          float f1 = Float.parseFloat(this.getTotalProfit());  
+          float f2 = Float.parseFloat(this.getTotalRevenue());
+          this.grossMargin = f1/f2;
     }
       
    public float getGrossMargin() {
@@ -231,10 +244,6 @@ d1 = (this.getOrderDate());
 d2 = (this.getShipDate());
 //in milliseconds
 long diff = d2.getTime() - d1.getTime();
-
-long diffSeconds = diff / 1000 % 60;
-long diffMinutes = diff / (60 * 1000) % 60;
-long diffHours = diff / (60 * 60 * 1000) % 24;
 long diffDays = diff / (24 * 60 * 60 * 1000);
 
         this.orderProcessingTime = diffDays;
@@ -244,4 +253,13 @@ long diffDays = diff / (24 * 60 * 60 * 1000);
         return orderProcessingTime;
     }
 
+    public void validate() {
+        if (this.bucketname == null) {
+   		    throw new IllegalStateException("Bucket name is null");
+   	    }
+   	
+   	    if (this.filename == null) {
+   		    throw new IllegalStateException("File name is null");
+   	    }
+    }
 }

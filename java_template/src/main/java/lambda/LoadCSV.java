@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.text.ParseException;
 import java.util.HashMap;
+import java.sql.PreparedStatement;
 
 import com.amazonaws.regions.Regions;
 import com.amazonaws.services.lambda.runtime.Context;
@@ -27,8 +28,10 @@ import saaf.Response;
 public class LoadCSV implements RequestHandler<LoadCSVRequest, HashMap<String, Object>> {
 
 	private static final String COMMA_DELIMETER = ",";
+        
 	
 	private final OrdersDAO ordersDao = new OrdersDAOAuroraImpl();
+         
 	
     /**
      * Lambda Function Handler
@@ -59,9 +62,15 @@ public class LoadCSV implements RequestHandler<LoadCSVRequest, HashMap<String, O
         final InputStream fileContentStream = s3Client.getObject(bucketName, fileName)
         											  .getObjectContent();
         
+        
+         // 3. Delete any existing data from the database
+        //ordersDao.deleteAll();
+        
         try (final BufferedReader bufferedReader = new BufferedReader(
         			new InputStreamReader(fileContentStream))) {
         	String line = null;
+                PreparedStatement ps = ordersDao.createOrderNew();
+							
         	while ((line = bufferedReader.readLine()) != null) {
         		if (line.startsWith("Region")) {
         			// Skip if it is header line
@@ -69,11 +78,15 @@ public class LoadCSV implements RequestHandler<LoadCSVRequest, HashMap<String, O
         		}
         		
 				// 3. Load into data store (Aurora database)
-				ordersDao.createOrder(
+				ordersDao.addBatchFunction(
 							OrderDTO.build(
 									line.split(COMMA_DELIMETER)));
         		
         	}
+                
+                
+               ordersDao.executeUpdateFunction();
+               
 			functionResponse.setValue("Load Status: SUCCESS");
         } catch (final IOException | ParseException ex) {
 			functionResponse.setValue("Load Status: FAILURE");

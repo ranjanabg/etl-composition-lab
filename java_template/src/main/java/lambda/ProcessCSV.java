@@ -11,7 +11,6 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import  com.amazonaws.services.s3.model.ObjectMetadata ;
 import  com.amazonaws.services.s3.AmazonS3ClientBuilder; 
-//import com.amazonaws.services.s3;
 import com.amazonaws.services.s3.AmazonS3Client;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.lambda.runtime.LambdaLogger;
@@ -24,10 +23,9 @@ import java.text.DateFormat;
 
 
 /**
- * uwt.lambda_test::handleRequest
- *
  * @author Wes Lloyd
  * @author IRobert Cordingly
+ * Pragati Patil
  */
 public class ProcessCSV implements RequestHandler<Request, HashMap<String, Object>> {
 
@@ -46,7 +44,6 @@ public class ProcessCSV implements RequestHandler<Request, HashMap<String, Objec
  
 // Create new file on S3
 AmazonS3 s3Client1 = AmazonS3ClientBuilder.standard().build();
-//s3Client1.putObject(bucketname, filename, is, meta);
 
 String srcBucket = request.getBucketname();
 String srcKey = request.getFilename();
@@ -54,8 +51,7 @@ String srcKey1 = request.getFilename1();
 String newColumn1 = request.getHeader1();
 String newColumn2 = request.getHeader2();
 
-//AmazonS3 s3Client = AmazonS3ClientBuilder.standard().build();         
-//get object file using source bucket and srcKey name
+
 S3Object s3Object = s3Client1.getObject(new GetObjectRequest(srcBucket, srcKey));
 //get content of the file
 InputStream objectData = s3Object.getObjectContent();
@@ -71,61 +67,18 @@ LambdaLogger logger = context.getLogger();
 Map<String, Integer> map = new HashMap<>();
 String[] header = new String[14];
 int count = 1;
+StringWriter sw = new StringWriter();     
+
 while (scanner.hasNext()) {
        
 line = scanner.nextLine();
-String[] arr = line.split(",");
+
+String[] resArray = new String[16];
+
 
 if(i == 0)
 {
    header = line.split(",");
-}
-
-if( i != 0 && !map.containsKey(arr[6]))
-{
-    map.put(arr[6],1);
-try{
-    
-    Request tmp = new Request();
-    //req[i] = new Request()   
-tmp.setRegion(arr[0]);
-tmp.setCountry(arr[1]);
-tmp.setItemType(arr[2]);
-tmp.setSalesChannel(arr[3]);
-tmp.setOrderPriority(arr[4]);
-tmp.setOrderDate(arr[5]);
-tmp.setOrderId(arr[6]);
-tmp.setShipDate(arr[7]);
-tmp.setUnitSold(arr[8]);
-tmp.setUnitPrice(arr[9]);
-tmp.setUnitCost(arr[10]);
-tmp.setTotalRevenue(arr[11]);
-tmp.setTotalCost(arr[12]);
-tmp.setTotalProfit(arr[13]);
-tmp.setOrderProcessingTime();
-tmp.setGrossMargin();
-
-logger.log(count + ": " + "Order Priority:  " + tmp.getOrderPriority() + " ");
-logger.log("Order Processing Time:  " + tmp.getOrderProcessingTime() + " ");
-logger.log("Order Gross Margin:  " + tmp.getGrossMargin() + "\n");
-count++;
-
-req.add(tmp);
-}
-catch(Exception e)
-{
-    logger.log( "in catch block" + e);
-}
-}
-
-text += line;
-i++;
-}
-scanner.close();
-
-logger.log("ProcessCSV bucketname:" + srcBucket + " filename:" + srcKey);
-
-        StringWriter sw = new StringWriter();     
         for(int x = 0; x < header.length; x++)
         {
             sw.append(header[x]);
@@ -133,55 +86,57 @@ logger.log("ProcessCSV bucketname:" + srcBucket + " filename:" + srcKey);
         }
         sw.append(newColumn1 + ",");
         sw.append(newColumn2 + "\n");
-        
-       
-        for (int z=0;z<req.size();z++)
-        {
-                sw.append(req.get(z).getRegion());
-                sw.append(",");
-                sw.append(req.get(z).getCountry());
-                sw.append(",");
-                sw.append(req.get(z).getItemType());
-                sw.append(",");
-                sw.append(req.get(z).getSalesChannel());
-                sw.append(",");
-                sw.append(req.get(z).getOrderPriority());
-                sw.append(",");
-                DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy"); 
-                String strDate = dateFormat.format(req.get(z).getOrderDate());
-                sw.append(strDate);
-                sw.append(",");
-                sw.append(req.get(z).getOrderId());
-                sw.append(",");
-                String endDate = dateFormat.format(req.get(z).getShipDate());
-                sw.append(endDate);
-                sw.append(",");
-                sw.append(Integer.toString(req.get(z).getUnitSold()));
-                sw.append(",");
-                sw.append(Float.toString(req.get(z).getUnitPrice()));
-                sw.append(",");
-                sw.append(Float.toString(req.get(z).getUnitCost()));
-                sw.append(",");
-                sw.append(Float.toString(req.get(z).getTotalRevenue()));
-                sw.append(",");
-                sw.append(Float.toString(req.get(z).getTotalCost()));
-                sw.append(",");
-                sw.append(Float.toString(req.get(z).getTotalProfit()));
-                sw.append(",");
-                sw.append(Long.toString(req.get(z).getOrderProcessingTime()));
-                sw.append(",");
-                sw.append(Float.toString(req.get(z).getGrossMargin()));
-                sw.append("\n");
-                
-   
-            }
+}
+
+try{
+    String[] arr = line.split(",");
+
+Request tmp = new Request();
+
+tmp.setOrderPriority(arr[4]);
+tmp.setOrderDate(arr[5]);
+tmp.setShipDate(arr[7]);
+
+tmp.setTotalRevenue(arr[11]);
+tmp.setTotalProfit(arr[13]);
+tmp.setOrderProcessingTime();
+
+tmp.setGrossMargin();
+
+resArray[0] = arr[0];
+
+resArray[1] = arr[1];
+resArray[2] = arr[2];
+resArray[3] = arr[3];
+resArray[4] = tmp.getOrderPriority();
+DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy"); 
+String strDate = dateFormat.format(tmp.getOrderDate());
+String endDate = dateFormat.format(tmp.getShipDate());
+resArray[5] = strDate;
+resArray[6] = arr[6];
+resArray[7] = endDate;
+resArray[8] = arr[8];
+resArray[9] = arr[9];
+resArray[10] = arr[10];
+resArray[11] = arr[11];
+resArray[12] = arr[12];
+resArray[13] = arr[13];
+resArray[14] = Long.toString(tmp.getOrderProcessingTime());
+resArray[15] = Float.toString(tmp.getGrossMargin()) ;
 
 
-logger.log("sw is: " + sw.toString());
-logger.log("file name is: " + srcKey1);
-logger.log("header1 name is: " + newColumn1);
-logger.log("header2 name is: " + newColumn2);
+String strJoin = String.join(",",resArray) + "\n";
+sw.append(strJoin);
 
+}
+catch(Exception e)
+{
+    logger.log( "in catch block" + e);
+}
+
+i++;
+}
+scanner.close();
 
 
 byte[] bytes = sw.toString().getBytes(StandardCharsets.UTF_8);
@@ -189,6 +144,7 @@ InputStream is = new ByteArrayInputStream(bytes);
 ObjectMetadata meta = new ObjectMetadata();
 meta.setContentLength(bytes.length);
 meta.setContentType("text/plain");
+
 // Create new file on S3
 AmazonS3 s3Client = AmazonS3ClientBuilder.standard().build();
 s3Client.putObject(srcBucket, srcKey1, is, meta);
@@ -197,7 +153,6 @@ s3Client.putObject(srcBucket, srcKey1, is, meta);
 Response r = new Response();
 r.setValue("Bucket: " + srcBucket + " filename:" + srcKey + " processed.");
 
-        
         
         //****************START FUNCTION IMPLEMENTATION*************************
         //Add custom key/value attribute to SAAF's output. (OPTIONAL)

@@ -63,7 +63,7 @@ public class LoadCSV implements RequestHandler<LoadCSVRequest, HashMap<String, O
         											  .getObjectContent();
 
          // 3. Delete any existing data from the database
-        //ordersDao.deleteAll();
+        	ordersDao.deleteAll();
 
         
         try (final BufferedReader bufferedReader = new BufferedReader(

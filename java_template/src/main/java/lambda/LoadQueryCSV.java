@@ -27,6 +27,11 @@ import lombok.NonNull;
 import saaf.Inspector;
 import saaf.Response;
 
+/**
+ * 
+ * @author Ranjana Bongale Ganesh
+ *
+ */
 public class LoadQueryCSV implements RequestHandler<LoadCSVRequest, HashMap<String, Object>> {
 	
 	private static final String COMMA_DELIMETER = ",";
@@ -63,6 +68,9 @@ public class LoadQueryCSV implements RequestHandler<LoadCSVRequest, HashMap<Stri
         final InputStream fileContentStream = s3Client.getObject(bucketName, fileName)
         											  .getObjectContent();
         
+        // 3. Delete any existing data from the database
+        ordersDao.deleteAll();
+        
         try (final BufferedReader bufferedReader = new BufferedReader(
         			new InputStreamReader(fileContentStream))) {
         	String line = null;
@@ -72,7 +80,7 @@ public class LoadQueryCSV implements RequestHandler<LoadCSVRequest, HashMap<Stri
         			continue;
         		}
         		
-				// 3. Load into data store (Aurora database)
+				// 4. Load into data store (Aurora database)
 				ordersDao.createOrder(
 							OrderDTO.build(
 									line.split(COMMA_DELIMETER)));

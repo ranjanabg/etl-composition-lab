@@ -14,7 +14,10 @@ import java.text.ParseException;
 /**
  *
  * @author Pragati Patil
+<<<<<<< HEAD
  * 
+=======
+>>>>>>> f70cbeb9851d1f921be749d6b400abc33ecf2469
  */
 public class Request {
     private String bucketname;
@@ -262,4 +265,8 @@ long diffDays = diff / (24 * 60 * 60 * 1000);
    		    throw new IllegalStateException("File name is null");
    	    }
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> f70cbeb9851d1f921be749d6b400abc33ecf2469
